@@ -1,3 +1,21 @@
+function openInfographic(src, title){
+ const modal=document.getElementById("infographic-modal");
+ const image=document.getElementById("infographic-modal-image");
+ const heading=document.getElementById("infographic-modal-title");
+ if(!modal || !image || !heading) return;
+ image.src=src; image.alt=title; heading.textContent=title;
+ modal.hidden=false; document.body.classList.add("modal-open");
+}
+function closeInfographic(event){
+ const modal=document.getElementById("infographic-modal");
+ if(!modal) return;
+ if(event && event.target!==modal) return;
+ modal.hidden=true; document.getElementById("infographic-modal-image").src="";
+ document.body.classList.remove("modal-open");
+}
+document.addEventListener("keydown", function(event){
+ if(event.key==="Escape") closeInfographic();
+});
 // HISTORY QUEST - BAB 1 HINGGA BAB 3
 const quizData = {
   "1.1": [
@@ -51,7 +69,7 @@ function openTopic(id){
  if(!sec){
   sec=document.createElement("section");sec.className="topic-page";sec.id="topic-"+id.replace(".","-");document.querySelector("main").appendChild(sec);
   const t=extraTopics[id];
-  sec.innerHTML=`<h2>📖 ${id} ${t.title.toUpperCase()}</h2><p>${t.intro}</p>${t.sections.map(([h,items])=>`<div class="notes-card"><h3>${h}</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}<div class="notes-card"><h3>⭐ Ingat Fakta Penting</h3><p>Fahami hubungan antara perkembangan sejarah, peruntukan perlembagaan dan amalan pemerintahan negara.</p></div><div class="quiz-section" id="quiz-${id.replace(".","-")}"></div><button onclick="backToTopics()">KEMBALI KE SUBTOPIK</button>`;
+  sec.innerHTML=`<h2>📖 ${id} ${t.title.toUpperCase()}</h2><p>${t.intro}</p>${t.sections.map(([h,items])=>`<div class="notes-card"><h3>${h}</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}<div class="notes-card"><h3>⭐ Ingat Fakta Penting</h3><p>Fahami hubungan antara perkembangan sejarah, peruntukan perlembagaan dan amalan pemerintahan negara.</p></div><div class="infographic-container"><h3>📊 Infografik ${id}</h3><button class="infographic-button" onclick="openInfographic('images/${id}.png', 'Infografik ${id}')">🖼️ Lihat Infografik</button></div><div class="quiz-section" id="quiz-${id.replace(".","-")}"></div><button onclick="backToTopics()">KEMBALI KE SUBTOPIK</button>`;
  }
  sec.hidden=false;sec.scrollIntoView({behavior:"smooth"});renderQuizIntro(id);
 }

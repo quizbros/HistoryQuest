@@ -106,6 +106,7 @@
         </ul>
       </div>
       <div class="notes-card"><h3>⭐ Ingat Fakta Penting</h3><p>Kemerdekaan Tanah Melayu pada 31 Ogos 1957 dan pembentukan Malaysia pada 16 September 1963 mengukuhkan kedaulatan negara.</p></div>
+      <div class="infographic-container"><h3>📊 Infografik 1.1</h3><button class="infographic-button" onclick="openInfographic('images/1.1.png', 'Infografik 1.1')">🖼️ Lihat Infografik</button></div>
       <div class="quiz-section" id="quiz-1-1"></div>
       <button onclick="backToTopics()">KEMBALI KE SUBTOPIK</button>
     </section>
@@ -145,6 +146,7 @@
           <li>Malaysia mempunyai masyarakat berbilang kaum, agama dan budaya.</li>
         </ul>
       </div>
+      <div class="infographic-container"><h3>📊 Infografik 1.2</h3><button class="infographic-button" onclick="openInfographic('images/1.2.png', 'Infografik 1.2')">🖼️ Lihat Infografik</button></div>
       <div class="quiz-section" id="quiz-1-2"></div>
       <button onclick="backToTopics()">KEMBALI KE SUBTOPIK</button>
     </section>
@@ -157,6 +159,7 @@
       <div class="notes-card"><h3>3. Kesejahteraan Sosial</h3><p>Kedaulatan membantu negara menjaga keharmonian masyarakat, memupuk perpaduan dan menyediakan kemudahan serta kebajikan kepada rakyat.</p></div>
       <div class="notes-card"><h3>4. Kecemerlangan Hubungan Luar Negara</h3><p>Negara berdaulat dapat menjalinkan hubungan diplomatik dan kerjasama dengan negara lain demi kepentingan bersama.</p></div>
       <div class="notes-card"><h3>5. Pengiktirafan Negara</h3><p>Kedaulatan membolehkan negara mendapat pengiktirafan antarabangsa dan dihormati sebagai negara yang merdeka serta mempunyai hak menentukan hala tujunya sendiri.</p></div>
+      <div class="infographic-container"><h3>📊 Infografik 1.3</h3><button class="infographic-button" onclick="openInfographic('images/1.3.png', 'Infografik 1.3')">🖼️ Lihat Infografik</button></div>
       <div class="quiz-section" id="quiz-1-3"></div>
       <button onclick="backToTopics()">KEMBALI KE SUBTOPIK</button>
     </section>
@@ -233,6 +236,7 @@
         </ul>
       </div>
       <div class="notes-card"><h3>⭐ Rumusan</h3><p>Kerjasama antara pemerintah dengan rakyat dalam melaksanakan langkah mengekalkan kedaulatan telah berjaya menghasilkan keamanan dan kesejahteraan. Perpaduan dan kerjasama kaum menjadi teras kepada kemakmuran, kelangsungan serta kedaulatan negara.</p></div>
+      <div class="infographic-container"><h3>📊 Infografik 1.4</h3><button class="infographic-button" onclick="openInfographic('images/1.4.png', 'Infografik 1.4')">🖼️ Lihat Infografik</button></div>
       <div class="quiz-section" id="quiz-1-4"></div>
       <button onclick="backToTopics()">KEMBALI KE SUBTOPIK</button>
     </section>
@@ -252,6 +256,13 @@
 \n  </main>
 
   <footer><p>⚔ HISTORY QUEST | Pembelajaran Sejarah Tingkatan 5</p></footer>
+  <div id="infographic-modal" class="infographic-modal" hidden onclick="closeInfographic(event)">
+    <div class="infographic-modal-content" role="dialog" aria-modal="true" aria-label="Paparan infografik">
+      <button class="infographic-close" aria-label="Tutup infografik" onclick="closeInfographic()">&times;</button>
+      <h3 id="infographic-modal-title">Infografik</h3>
+      <img id="infographic-modal-image" src="" alt="Paparan infografik">
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
